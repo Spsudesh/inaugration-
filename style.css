@@ -3,7 +3,12 @@
     --accent-gold: #c5a059;
     --curtain-red: #8b0000;
     --text-white: #f5f5f5;
-    --text-muted: #a0a0a0;
+    --accent-blue: #4fc3f7; /* Specifically for 'IT' in ADROIT */
+}
+
+.text-accent-blue {
+    color: var(--accent-blue);
+    -webkit-text-fill-color: var(--accent-blue); /* Override parent gradient if any */
 }
 
 * {
