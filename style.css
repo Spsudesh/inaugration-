@@ -1,0 +1,254 @@
+:root {
+    --bg-dark: #0f1113;
+    --accent-gold: #c5a059;
+    --curtain-red: #8b0000;
+    --text-white: #f5f5f5;
+    --text-muted: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-white);
+    overflow: hidden;
+    /* Prevent scrolling during animation */
+    height: 100vh;
+    position: relative;
+}
+
+#backgroundCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0; /* Behind main-content but ahead of body background */
+}
+
+/* --- Curtain Styles --- */
+.curtain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    overflow: hidden;
+}
+
+.curtain-panel {
+    flex: 0 0 50%;
+    height: 100%;
+    background: linear-gradient(to right, #4a0000, #8b0000, #4a0000);
+    background-size: 200% 100%;
+    position: relative;
+    transition: transform 1.8s cubic-bezier(0.7, 0, 0.3, 1);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.curtain-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(90deg,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 0.1) 50%,
+            rgba(0, 0, 0, 0) 100%);
+    background-size: 30px 100%;
+}
+
+.curtain-panel.left {
+    border-right: 2px solid rgba(255, 215, 0, 0.3);
+    transform-origin: left; /* New: Scale towards the left edge */
+}
+
+.curtain-panel.right {
+    border-left: 2px solid rgba(255, 215, 0, 0.3);
+    transform-origin: right; /* New: Scale towards the right edge */
+}
+
+.inauguration-ui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+
+.club-title-preview {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.5rem;
+    color: var(--text-white);
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+    margin-bottom: 0.5rem;
+}
+
+.tagline-preview {
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.inaugurate-btn {
+    background: transparent;
+    border: 2px solid var(--accent-gold);
+    color: var(--accent-gold);
+    padding: 1rem 2.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+}
+
+.inaugurate-btn:hover {
+    background: var(--accent-gold);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px rgba(197, 160, 89, 0.5);
+}
+
+/* Animation Classes */
+.curtain-open .left {
+    /* transform: translateX(-100%);  -- Old Square Effect */
+    transform: scaleX(0); /* New: Realistic gathering effect */
+}
+
+.curtain-open .right {
+    /* transform: translateX(100%); -- Old Square Effect */
+    transform: scaleX(0); /* New: Realistic gathering effect */
+}
+
+.curtain-open .inauguration-ui {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- Main Content Styles --- */
+.main-content {
+    opacity: 0;
+    transform: scale(0.98);
+    transition: all 1.2s ease-out 0.8s;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Changed from space-around to center */
+    gap: 1vh; /* Tight gap between components */
+    padding: 2vh 2rem;
+    position: relative;
+    z-index: 1; /* Ensure content is ahead of canvas */
+    overflow: hidden;
+    background: transparent;
+}
+
+.show-content .main-content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.header-logos {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 0.5vh; /* Reduced from 2vh */
+}
+
+.logo-box {
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo-img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+}
+
+.hero-section {
+    text-align: center;
+    max-width: 900px;
+}
+
+.main-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 8vh, 4.5rem);
+    letter-spacing: 0.1rem;
+    margin-bottom: 1vh;
+    color: var(--text-white);
+    text-transform: uppercase;
+}
+
+.motto-divider {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1rem, 3vh, 1.4rem);
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2vh;
+}
+
+.dot {
+    font-size: 1.2rem;
+    opacity: 0.5;
+}
+
+.illustration-container {
+    position: relative;
+    width: 55vh;
+    max-width: 90%;
+    margin: 0 auto 2vh;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(0,0,0,0.5));
+}
+
+.illustration-container:hover .hero-image {
+    transform: rotateX(0deg) scale(1.05);
+}
+
+.footer-quote {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--accent-gold);
+    opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 3rem;
+    }
+
+    .club-title-preview {
+        font-size: 1.5rem;
+    }
+
+    .header-logos {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

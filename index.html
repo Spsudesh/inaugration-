@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adroit Innovators Club | Inauguration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="backgroundCanvas"></canvas>
+
+    <!-- Curtain Section -->
+    <div class="curtain-container" id="curtainContainer">
+        <div class="curtain-panel left" id="leftCurtain"></div>
+        <div class="curtain-panel right" id="rightCurtain"></div>
+        <div class="inauguration-ui" id="inaugurationUI">
+            <h2 class="club-title-preview">ADROIT INNOVATORS CLUB</h2>
+            <p class="tagline-preview">A Grand Reveal Awaits</p>
+            <button class="inaugurate-btn" id="inaugurateBtn">
+                <span>OPEN CURTAIN</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Section (Hidden initially) -->
+    <main class="main-content" id="mainContent">
+        <div class="header-logos">
+            <div class="logo-box rit-logo">
+                <img src="rit_logo.jpeg" alt="RIT Logo" class="header-logo-img">
+            </div>
+            <div class="logo-box adroit-logo">
+                <img src="adroit_logo.jpeg" alt="Adroit Logo" class="header-logo-img">
+            </div>
+        </div>
+
+        <section class="hero-section">
+            <h1 class="main-title">ADROIT INNOVATORS CLUB</h1>
+            <div class="motto-divider">
+                <span class="motto">Learn</span>
+                <span class="dot">•</span>
+                <span class="motto">Build</span>
+                <span class="dot">•</span>
+                <span class="motto">Innovate</span>
+            </div>
+
+            <div class="illustration-container">
+                <img src="p1.png" alt="Innovation Hub" class="hero-image" id="heroImage">
+                <div class="image-overlay"></div>
+            </div>
+
+            <p class="footer-quote">"Building the future, one innovation at a time."</p>
+        </section>
+    </main>
+
+    <!-- Confetti JS from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
